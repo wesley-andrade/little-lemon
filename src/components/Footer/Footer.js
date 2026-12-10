@@ -1,11 +1,12 @@
+import { Link } from "react-router-dom";
 import logo from "../../assets/secondaryLogo.png";
 import "./Footer.css";
 
 const pages = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Menu", href: "/menu" },
-  { label: "Reservations", href: "/reservations" },
+  { label: "About", href: "/#about" },
+  { label: "Menu", href: "/#menu" },
+  { label: "Reservations", href: "/booking" },
   { label: "Order Online", href: "/order" },
   { label: "Login", href: "/login" },
 ];
@@ -26,9 +27,9 @@ function Footer() {
         <ul>
           {pages.map((page) => (
             <li key={page.href}>
-              <a className="footer__link" href={page.href}>
+              <Link className="footer__link" to={page.href}>
                 {page.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

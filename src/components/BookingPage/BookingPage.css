@@ -1,0 +1,20 @@
+.booking {
+  min-height: 50vh;
+  padding: 4rem var(--gutter);
+}
+
+.booking__title {
+  margin-bottom: 1rem;
+  color: var(--green);
+  font-size: 3.5rem;
+}
+
+@media (max-width: 700px) {
+  .booking {
+    padding: 2.5rem 1.25rem;
+  }
+
+  .booking__title {
+    font-size: 2.5rem;
+  }
+}

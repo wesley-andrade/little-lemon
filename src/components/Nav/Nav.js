@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useState } from "react";
 import "./Nav.css";
 
@@ -5,7 +6,7 @@ const links = [
   { label: "Home", href: "/" },
   { label: "About", href: "/#about" },
   { label: "Menu", href: "/#menu" },
-  { label: "Reservations", href: "/reservations" },
+  { label: "Reservations", href: "/booking" },
   { label: "Order Online", href: "/order" },
   { label: "Login", href: "/login" },
 ];
@@ -40,9 +41,9 @@ function Nav() {
       >
         {links.map((link) => (
           <li key={link.href}>
-            <a className="nav__link" href={link.href} onClick={closeMenu}>
+            <Link className="nav__link" to={link.href} onClick={closeMenu}>
               {link.label}
-            </a>
+            </Link>
           </li>
         ))}
       </ul>

@@ -1,0 +1,21 @@
+.button {
+  display: inline-block;
+  min-width: 177px;
+  padding: 11px 24px;
+  border-radius: var(--radius);
+  background: var(--yellow);
+  color: var(--dark);
+  font-weight: 700;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.button:hover {
+  filter: brightness(0.94);
+}
+
+@media (max-width: 700px) {
+  .button {
+    display: block;
+  }
+}

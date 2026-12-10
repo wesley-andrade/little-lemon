@@ -4,7 +4,7 @@ import "./Header.css";
 
 function Header() {
   return (
-    <header className="header" id="home">
+    <header className="header">
       <img src={logo} alt="Little Lemon logo" className="header__logo" />
       <Nav />
     </header>
