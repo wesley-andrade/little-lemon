@@ -1,70 +1,110 @@
-# Getting Started with Create React App
+# Little Lemon
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This is my final project for the Meta Front-End Developer course on Coursera. Little Lemon is a made-up family owned Mediterranean restaurant in Chicago, and the app is its website, where you can look at the menu highlights and book a table.
 
-## Available Scripts
+I built it with React, following the style guide and the mockups from the course.
 
-In the project directory, you can run:
+## What it does
 
-### `npm start`
+- Home page with a hero section, the weekly specials, customer reviews and a short "about" section
+- Booking page with a form to reserve a table (date, time, number of guests and occasion)
+- The available times change when you pick another date
+- Form validation, so you can't send a booking with a past date or with 0 or 11 guests
+- Confirmation page that shows the details of the booking
+- A table with your bookings, where you can also cancel them
+- Bookings are saved in the browser (localStorage), so they are still there after a refresh
+- Works on desktop and mobile, with a hamburger menu on small screens
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Built with
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- React 19 (create-react-app)
+- React Router 6
+- Plain CSS, one file for each component
+- Jest and React Testing Library for the tests
 
-### `npm test`
+## Getting started
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+You need Node.js (version 18 or newer) and npm installed.
 
-### `npm run build`
+```bash
+git clone https://github.com/wesley-andrade/little-lemon.git
+cd little-lemon
+npm install
+npm start
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The app opens at [http://localhost:3000](http://localhost:3000).
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Other scripts
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Command | What it does |
+|---|---|
+| `npm test` | runs the tests in watch mode |
+| `npm test -- --watchAll=false` | runs all the tests once |
+| `npm run build` | creates the production build in the `build` folder |
 
-### `npm run eject`
+## How the booking works
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. `Main` keeps the list of available times with `useReducer`. When the user changes the date in the form, the reducer asks the API for the times of that day.
+2. `BookingForm` has a state for each field. The submit button is disabled while something is invalid, and the error messages show up under the fields.
+3. When the form is sent, `Main` calls `submitAPI`. If it returns `true`, the booking is added to the list, saved in `localStorage` and the user goes to `/confirmed`.
+4. The booking page reads the saved list and shows it in a table.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The two API functions (`fetchAPI` and `submitAPI`) come from the course and live in `public/api.js`. I couldn't load the script straight from the GitHub link in the instructions because the browser refuses to run it from there, so the file is inside the project and `public/index.html` loads it.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Project structure
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```
+src/
+├── components/
+│   ├── BookingForm/        form, validation functions and their tests
+│   ├── BookingPage/
+│   ├── BookingTable/       table of bookings
+│   ├── Button/
+│   ├── CallToAction/       hero section
+│   ├── Chicago/            about section
+│   ├── ConfirmedBooking/
+│   ├── CustomersSay/       reviews
+│   ├── Footer/
+│   ├── Header/
+│   ├── HomePage/
+│   ├── Main/               routes, booking state and localStorage
+│   ├── MessagePage/        "coming soon" and "page not found"
+│   ├── Nav/
+│   └── Specials/
+├── assets/                 images and icons
+├── App.js
+└── index.css               colors, fonts and global styles
+public/
+└── api.js                  fetchAPI and submitAPI from the course
+```
 
-## Learn More
+Each component has its own folder with its `.js` and `.css` files, and the tests sit next to the code they test.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Tests
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+There are tests for:
 
-### Code Splitting
+- the static text and the HTML5 attributes of the booking form
+- sending the form
+- the validation functions (valid and invalid cases)
+- `initializeTimes` and `updateTimes`
+- reading and writing the bookings in `localStorage`
+- the bookings table and the confirmation page
+- the navigation links and the routes
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Accessibility
 
-### Analyzing the Bundle Size
+- Semantic tags (`header`, `nav`, `main`, `section`, `footer`)
+- Every form field has a `label` connected to it
+- ARIA attributes in the menu button, the form errors and some links
+- A "skip to main content" link
+- The menu, the links and the form can be used with the keyboard
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+I also did a usability review using Nielsen's 10 heuristics. The problems I found and what I changed are in [USABILITY.md](USABILITY.md).
 
-### Making a Progressive Web App
+## Things that are not finished
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- "Order Online" and "Login" only show a "coming soon" page
+- `submitAPI` is a fake function from the course and always returns `true`, so bookings are only stored in the browser
+- The same date and time can be booked twice, because there is no server to check it
