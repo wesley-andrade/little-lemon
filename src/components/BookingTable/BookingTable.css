@@ -30,3 +30,19 @@
   background: var(--green);
   color: #fff;
 }
+
+.booking-table__cancel {
+  padding: 6px 12px;
+  border: 1px solid #b3261e;
+  border-radius: 8px;
+  background: #fff;
+  color: #b3261e;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.booking-table__cancel:hover {
+  background: #b3261e;
+  color: #fff;
+}

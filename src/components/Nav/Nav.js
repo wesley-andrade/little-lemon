@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
 import "./Nav.css";
 
@@ -11,7 +11,14 @@ const links = [
   { label: "Login", href: "/login" },
 ];
 
+const isCurrent = (href, location) => {
+  const [path, hash] = href.split("#");
+  if (path !== location.pathname) return false;
+  return hash ? location.hash === `#${hash}` : !location.hash;
+};
+
 function Nav() {
+  const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
 
   const closeMenu = () => setIsOpen(false);
@@ -41,7 +48,12 @@ function Nav() {
       >
         {links.map((link) => (
           <li key={link.href}>
-            <Link className="nav__link" to={link.href} onClick={closeMenu}>
+            <Link
+              className="nav__link"
+              to={link.href}
+              onClick={closeMenu}
+              aria-current={isCurrent(link.href, location) ? "page" : undefined}
+            >
               {link.label}
             </Link>
           </li>

@@ -3,21 +3,29 @@ import BookingForm from "../BookingForm/BookingForm";
 import BookingTable from "../BookingTable/BookingTable";
 import "./BookingPage.css";
 
-function BookingPage({ availableTimes, dispatch, submitForm, bookingData }) {
+function BookingPage({
+  availableTimes,
+  dispatch,
+  submitForm,
+  bookingData,
+  onCancelBooking,
+}) {
   useEffect(() => {
     document.documentElement.scrollTop = 0;
   }, []);
 
   return (
-    <section className="booking">
-      <h1 className="booking__title">Reserve a Table</h1>
+    <section className="booking" aria-labelledby="booking-title">
+      <h1 id="booking-title" className="booking__title">
+        Reserve a Table
+      </h1>
       <p>Book your table at Little Lemon Chicago.</p>
       <BookingForm
         availableTimes={availableTimes}
         dispatch={dispatch}
         submitForm={submitForm}
       />
-      <BookingTable bookingData={bookingData} />
+      <BookingTable bookingData={bookingData} onCancel={onCancelBooking} />
     </section>
   );
 }

@@ -4,6 +4,7 @@ import { Routes, Route, useNavigate } from "react-router-dom";
 import HomePage from "../HomePage/HomePage";
 import BookingPage from "../BookingPage/BookingPage";
 import ConfirmedBooking from "../ConfirmedBooking/ConfirmedBooking";
+import MessagePage from "../MessagePage/MessagePage";
 import { readBookings, saveBookings } from "./bookingStorage";
 import "./Main.css";
 
@@ -35,12 +36,18 @@ function Main() {
       const updated = [...bookingData, formData];
       setBookingData(updated);
       saveBookings(updated);
-      navigate("/confirmed");
+      navigate("/confirmed", { state: formData });
     }
   };
 
+  const cancelBooking = (index) => {
+    const updated = bookingData.filter((_, i) => i !== index);
+    setBookingData(updated);
+    saveBookings(updated);
+  };
+
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route
@@ -51,11 +58,33 @@ function Main() {
               dispatch={dispatch}
               submitForm={submitForm}
               bookingData={bookingData}
+              onCancelBooking={cancelBooking}
             />
           }
         />
         <Route path="/confirmed" element={<ConfirmedBooking />} />
-        <Route path="*" element={<HomePage />} />
+        <Route
+          path="/order"
+          element={
+            <MessagePage title="Order Online">
+              Online ordering is coming soon.
+            </MessagePage>
+          }
+        />
+        <Route
+          path="/login"
+          element={
+            <MessagePage title="Login">Login is coming soon.</MessagePage>
+          }
+        />
+        <Route
+          path="*"
+          element={
+            <MessagePage title="Page not found">
+              The page you are looking for does not exist.
+            </MessagePage>
+          }
+        />
       </Routes>
     </main>
   );

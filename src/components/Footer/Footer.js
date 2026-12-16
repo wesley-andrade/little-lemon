@@ -22,8 +22,10 @@ function Footer() {
     <footer className="footer">
       <img className="footer__logo" src={logo} alt="Little Lemon logo" />
 
-      <nav aria-label="Footer navigation">
-        <h2 className="footer__title">Navigation</h2>
+      <nav aria-labelledby="footer-nav-title">
+        <h2 id="footer-nav-title" className="footer__title">
+          Navigation
+        </h2>
         <ul>
           {pages.map((page) => (
             <li key={page.href}>
@@ -35,8 +37,10 @@ function Footer() {
         </ul>
       </nav>
 
-      <section>
-        <h2 className="footer__title">Contact</h2>
+      <section aria-labelledby="footer-contact-title">
+        <h2 id="footer-contact-title" className="footer__title">
+          Contact
+        </h2>
         <address className="footer__address">
           123 Mediterranean Avenue
           <br />
@@ -54,8 +58,10 @@ function Footer() {
         </address>
       </section>
 
-      <nav aria-label="Social media">
-        <h2 className="footer__title">Socials</h2>
+      <nav aria-labelledby="footer-social-title">
+        <h2 id="footer-social-title" className="footer__title">
+          Socials
+        </h2>
         <ul>
           {socials.map((social) => (
             <li key={social.label}>
@@ -64,6 +70,7 @@ function Footer() {
                 href={social.href}
                 target="_blank"
                 rel="noreferrer"
+                aria-label={`${social.label} (opens in a new tab)`}
               >
                 {social.label}
               </a>

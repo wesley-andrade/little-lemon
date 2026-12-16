@@ -4,9 +4,11 @@ import "./CallToAction.css";
 
 function CallToAction() {
   return (
-    <section className="hero">
+    <section className="hero" aria-labelledby="hero-title">
       <div className="hero__content">
-        <h1 className="hero__title">Little Lemon</h1>
+        <h1 id="hero-title" className="hero__title">
+          Little Lemon
+        </h1>
         <h2 className="hero__subtitle">Chicago</h2>
         <p className="hero__text">
           We are a family owned Mediterranean restaurant, focused on traditional

@@ -30,3 +30,28 @@
 .booking-form input[type="submit"]:hover {
   filter: brightness(0.94);
 }
+
+.booking-form__error {
+  min-height: 1.2em;
+  margin: -12px 0 0;
+  color: #b3261e;
+  font-size: 0.875rem;
+}
+
+.booking-form input[aria-invalid="true"] {
+  border-color: #b3261e;
+}
+
+.booking-form input[type="submit"]:disabled {
+  background: #d8dcda;
+  color: #777;
+  box-shadow: none;
+  cursor: not-allowed;
+  filter: none;
+}
+
+.booking-form__hint {
+  margin: -12px 0 0;
+  color: #555;
+  font-size: 0.875rem;
+}

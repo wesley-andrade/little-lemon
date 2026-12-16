@@ -1,0 +1,30 @@
+.message-page {
+  min-height: 50vh;
+  padding: 4rem var(--gutter);
+}
+
+.message-page__title {
+  margin-bottom: 1rem;
+  color: var(--green);
+  font-size: 3.5rem;
+}
+
+.message-page__link {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 11px 24px;
+  border-radius: var(--radius);
+  background: var(--yellow);
+  font-weight: 700;
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 700px) {
+  .message-page {
+    padding: 2.5rem 1.25rem;
+  }
+
+  .message-page__title {
+    font-size: 2.5rem;
+  }
+}

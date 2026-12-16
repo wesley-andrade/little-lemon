@@ -22,8 +22,10 @@ function TestimonialCard({ name, photo, text }) {
 
 function CustomersSay() {
   return (
-    <section className="testimonials">
-      <h2 className="testimonials__title">What do our customers think?</h2>
+    <section className="testimonials" aria-labelledby="testimonials-title">
+      <h2 id="testimonials-title" className="testimonials__title">
+        What do our customers think?
+      </h2>
       <div className="testimonials__list">
         {testimonials.map((item) => (
           <TestimonialCard key={item.name} {...item} />

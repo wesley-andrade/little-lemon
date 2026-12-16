@@ -24,3 +24,13 @@ test("readBookings returns an empty list when nothing valid is saved", () => {
   localStorage.setItem(STORAGE_KEY, "not json");
   expect(readBookings()).toEqual([]);
 });
+
+test("saveBookings does not throw when localStorage is unavailable", () => {
+  const spy = jest
+    .spyOn(Storage.prototype, "setItem")
+    .mockImplementation(() => {
+      throw new Error("quota exceeded");
+    });
+  expect(() => saveBookings([booking])).not.toThrow();
+  spy.mockRestore();
+});

@@ -14,7 +14,11 @@ function SpecialCard({ name, price, image, alt, description }) {
           <p className="special-card__price">{price}</p>
         </div>
         <p className="special-card__description">{description}</p>
-        <Link className="special-card__link" to="/order">
+        <Link
+          className="special-card__link"
+          to="/order"
+          aria-label={`Order ${name} for delivery`}
+        >
           Order a delivery
           <img src={dishIcon} alt="" />
         </Link>
@@ -25,9 +29,11 @@ function SpecialCard({ name, price, image, alt, description }) {
 
 function Specials() {
   return (
-    <section className="specials" id="menu">
+    <section className="specials" id="menu" aria-labelledby="specials-title">
       <div className="specials__header">
-        <h2 className="specials__title">This Weeks Specials!</h2>
+        <h2 id="specials-title" className="specials__title">
+          This Weeks Specials!
+        </h2>
         <Button to="/#menu">Online Menu</Button>
       </div>
       <div className="specials__list">

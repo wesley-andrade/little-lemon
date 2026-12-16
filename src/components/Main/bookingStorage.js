@@ -10,5 +10,7 @@ export const readBookings = () => {
 };
 
 export const saveBookings = (bookings) => {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+  } catch {}
 };
